@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sivasubiramaniam Subbiah — Perception &amp; Autonomy Research</title>
+<meta name="description" content="Portfolio of Sivasubiramaniam Subbiah — computer vision, sensor fusion and autonomy research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanline" aria-hidden="true"></div>
+<canvas id="pointCloudBg" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a href="#top" class="brand">SS<span class="brand-dot">·</span></a>
+  <nav class="topnav">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#experience" data-i18n="nav.experience">Experience</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="lang-toggle" role="group" aria-label="Language switch">
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="eyebrow mono" data-i18n="hero.eyebrow">M.Sc. Autonomy Technology — FAU Erlangen–Nürnberg</p>
+      <h1 class="hero-title" data-i18n="hero.title">Exploring how machines see the world in 3D</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Researching how machines perceive and understand the 3D world around them.</p>
+      <div class="hero-meta mono">
+        <span data-i18n="hero.location">📍 Erlangen, Germany</span>
+        <span class="dot">•</span>
+        <span data-i18n="hero.status">Open to research &amp; ML engineering roles</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">View projects</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="about.tag">01 / ABOUT</span>
+      <h2 data-i18n="about.heading">From ADAS to Perception</h2>
+    </div>
+    <div class="about-grid">
+      <p class="about-text" data-i18n="about.body">I'm Sivasubiramaniam Subbiah, a perception researcher based in Erlangen, Germany, currently pursuing an M.Sc. in Autonomy Technology at FAU Erlangen–Nürnberg, where I'm writing my thesis on multimodal aerial datasets. I started out writing path-planning and static-analysis code for production ADAS systems at Visteon, and have since moved toward research: adapting depth-completion and panoptic-segmentation models, and evaluating how LiDAR- and image-based 3D scene understanding compare under matched conditions. I like problems where geometry, sensor physics and learned models have to agree with each other.</p>
+      <ul class="about-facts mono">
+        <li><span data-i18n="about.fact1k">Focus</span><span data-i18n="about.fact1v">Perception · Sensor fusion · 3D scene understanding</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="exp.tag">02 / EXPERIENCE</span>
+      <h2 data-i18n="exp.heading">Experience</h2>
+    </div>
+
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <h3 data-i18n="exp.job1.role">Computer Vision Research Intern</h3>
+          <p class="job-org" data-i18n="exp.job1.org">Fraunhofer IVI — Ingolstadt, Germany</p>
+        </div>
+        <span class="job-date mono" data-i18n="exp.job1.date">Jul 2025 – Dec 2025</span>
+      </div>
+      <ul class="job-list">
+        <li data-i18n="exp.job1.b1">Adapted the DFU depth-completion model from KITTI Raw to SemanticKITTI odometry data, generating dense depth maps for the full dataset.</li>
+        <li data-i18n="exp.job1.b2">Fed the resulting dense depth into IPFormer, trained the model, and analyzed panoptic-segmentation performance (PQ†).</li>
+        <li data-i18n="exp.job1.b3">Ran rigorous evaluation and metric verification of the PaSCo model, applying image-based FOV restrictions for fair LiDAR-vs-image comparison on SemanticKITTI / KITTI-360.</li>
+        <li data-i18n="exp.job1.b4">Assessed PaSCo's zero-shot generalization by cross-evaluating SemanticKITTI checkpoints on KITTI-360, building an on-the-fly WaffleIron feature-extraction pipeline to manage resource constraints.</li>
+        <li data-i18n="exp.job1.b5">Trained PaSCo under FOV restrictions on SemanticKITTI to enable a direct, equitable comparison against image-based models such as IPFormer.</li>
+        <li data-i18n="exp.job1.b6">Proposed a latent-space fusion architecture adapting JEPA principles for self-supervised learning on multi-modal data.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <h3 data-i18n="exp.job2.role">ADAS Engineer (Functions)</h3>
+          <p class="job-org" data-i18n="exp.job2.org">Visteon Corporation — Chennai, India</p>
+        </div>
+        <span class="job-date mono" data-i18n="exp.job2.date">Jul 2022 – Sept 2023</span>
+      </div>
+      <ul class="job-list">
+        <li data-i18n="exp.job2.b1">Worked across Linux, ROS2 and Python alongside C++/C to turn planning theory into running vehicle code.</li>
+        <li data-i18n="exp.job2.b2">Developed a hybrid A* path-planning algorithm for parking scenarios, combining A* with an Artificial Potential Field (APF) in Python.</li>
+        <li data-i18n="exp.job2.b3">Benchmarked the algorithm against alternative planners, consistently hitting favorable real-time performance.</li>
+        <li data-i18n="exp.job2.b4">Integrated the planner into Gazebo and CARLA, improving vehicle map creation via SLAM.</li>
+        <li data-i18n="exp.job2.b5">Strengthened static-code-analysis coverage against HIS, Coverity and MISRA, eliminating 500+ findings.</li>
+        <li data-i18n="exp.job2.b6">Built deep familiarity with the VTD simulator, resolving a range of functional use cases.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="proj.tag">03 / PROJECTS</span>
+      <h2 data-i18n="proj.heading">Selected projects</h2>
+    </div>
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-top">
+          <h3 data-i18n="proj.p1.title">Pascal-TriheadNet</h3>
+          <span class="chip mono" data-i18n="proj.p1.chip">Multi-task vision</span>
+        </div>
+        <p data-i18n="proj.p1.desc">A single-stage unified perception model sharing one ViT backbone across detection, semantic and instance segmentation.</p>
+        <ul class="project-stats mono">
+          <li><b>87.3%</b> <span data-i18n="proj.p1.stat1">semantic mIoU</span></li>
+          <li><b>75.6%</b> <span data-i18n="proj.p1.stat2">detection mAP@50</span></li>
+          <li><b>65.7%</b> <span data-i18n="proj.p1.stat3">instance mask mAP@50</span></li>
+        </ul>
+        <p class="project-note" data-i18n="proj.p1.note">ViTDet-style Simple Feature Pyramid neck feeding FCOS detection, Panoptic-FPN semantic and Mask R-CNN instance heads; unified loader handles heterogeneous XML/PNG annotations; INT8 quantization cut model size 82%.</p>
+        <div class="project-meta mono"><span data-i18n="proj.p1.tools">PyTorch · timm · TorchMetrics · Hydra · W&amp;B</span></div>
+        <a href="#" class="project-link" data-i18n="proj.linkGithub">View on GitHub →</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <h3 data-i18n="proj.p2.title">Dog Breed Classification</h3>
+          <span class="chip mono" data-i18n="proj.p2.chip">Transfer learning</span>
+        </div>
+        <p data-i18n="proj.p2.desc">Fine-grained classifier across 120 dog breeds using pretrained backbones and transfer learning.</p>
+        <ul class="project-stats mono">
+          <li><b>82.2%</b> <span data-i18n="proj.p2.stat1">validation accuracy</span></li>
+          <li><b>120</b> <span data-i18n="proj.p2.stat2">breed classes</span></li>
+        </ul>
+        <p class="project-note" data-i18n="proj.p2.note">Custom PyTorch dataset pipeline with metrics logged to TensorBoard.</p>
+        <div class="project-meta mono"><span data-i18n="proj.p2.tools">PyTorch · PyTorch Lightning · Pandas · TensorBoard</span></div>
+        <a href="#" class="project-link" data-i18n="proj.linkGithub">View on GitHub →</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <h3 data-i18n="proj.p3.title">Bulldozer Price Prediction</h3>
+          <span class="chip mono" data-i18n="proj.p3.chip">Regression</span>
+        </div>
+        <p data-i18n="proj.p3.desc">Random Forest regressor predicting bulldozer resale price on the Kaggle Blue Book for Bulldozers dataset.</p>
+        <ul class="project-stats mono">
+          <li><b>0.241</b> <span data-i18n="proj.p3.stat1">RMSLE</span></li>
+          <li><b>~37.5s</b> <span data-i18n="proj.p3.stat2">training time</span></li>
+        </ul>
+        <div class="project-meta mono"><span data-i18n="proj.p3.tools">Python · scikit-learn · Pandas · Matplotlib</span></div>
+        <a href="#" class="project-link" data-i18n="proj.linkGithub">View on GitHub →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="skills.tag">04 / SKILLS</span>
+      <h2 data-i18n="skills.heading">Skills &amp; tools</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4 data-i18n="skills.col1">Core</h4>
+        <p data-i18n="skills.col1v">Machine Learning · Deep Learning · Computer Vision · Radar Signal Processing · Motion Planning · Optimization · Robotics · ROS2</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col2">Software &amp; tools</h4>
+        <p data-i18n="skills.col2v">Python · Git · Linux · PyTorch · Agisoft Metashape · CloudCompare</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col3">Spoken languages</h4>
+        <p data-i18n="skills.col3v">English (advanced) · German (intermediate) · Tamil (native)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="edu.tag">05 / EDUCATION</span>
+      <h2 data-i18n="edu.heading">Education</h2>
+    </div>
+    <div class="edu-grid">
+      <article class="edu-card">
+        <div class="job-head">
+          <div>
+            <h3 data-i18n="edu.e1.deg">M.Sc. Autonomy Technology</h3>
+            <p class="job-org" data-i18n="edu.e1.school">Friedrich-Alexander-Universität Erlangen–Nürnberg</p>
+          </div>
+          <span class="job-date mono" data-i18n="edu.e1.date">Apr 2024 – present</span>
+        </div>
+        <p class="edu-detail mono" data-i18n="edu.e1.gpa">GPA: 1.7</p>
+        <p class="edu-detail" data-i18n="edu.e1.courses">Coursework: Machine Learning, Deep Learning, Reinforcement Learning, Computer Vision, Radar Processing, Robotics, VSLAM Seminar, Video Compression Lab.</p>
+      </article>
+      <article class="edu-card">
+        <div class="job-head">
+          <div>
+            <h3 data-i18n="edu.e2.deg">B.E. Electronics &amp; Communication Engineering</h3>
+            <p class="job-org" data-i18n="edu.e2.school">College of Engineering, Guindy</p>
+          </div>
+          <span class="job-date mono" data-i18n="edu.e2.date">Aug 2018 – Jun 2022</span>
+        </div>
+        <p class="edu-detail mono" data-i18n="edu.e2.gpa">GPA: 2.3</p>
+        <p class="edu-detail" data-i18n="edu.e2.courses">Coursework: Image Processing, Signal Processing, C++, C.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-contact" id="contact">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="contact.tag">06 / CONTACT</span>
+      <h2 data-i18n="contact.heading">Let's talk</h2>
+    </div>
+    <p class="contact-sub" data-i18n="contact.sub">Open to research collaborations, perception engineering roles, and interesting problems in 3D vision.</p>
+    <div class="contact-links mono">
+      <a href="mailto:siva14082001@gmail.com">siva14082001@gmail.com</a>
+      <a href="https://linkedin.com/in/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer mono">
+  <span data-i18n="footer.text">Built by Siva · Erlangen, Germany</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="translations.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
