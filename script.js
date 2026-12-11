@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  /* ---------- language switching (every page) ---------- */
+  /* language switching (every page) */
   const STORAGE_KEY = "siteLang";
   const supported = ["en", "de"];
 
@@ -35,15 +35,15 @@
 
   applyLang(detectLang());
 
-  /* ---------- hero background: multi-view capture around the portrait ----------
-     Home page only. Camera frustums orbit the photo, one at a time casting a ray
-     at it, amid sparse recovered feature points. The rig tracks the portrait's
+  /* hero background: multi-view capture in the hero
+     Home page only. Camera frustums orbit an empty centre, one at a time casting a ray
+     at the centre, amid sparse recovered feature points. The rig tracks the hero box's
      on-screen position, since the canvas is fixed while the page scrolls. */
   const canvas = document.getElementById("pointCloudBg");
-  const portrait = document.querySelector(".hero-portrait");
+  const heroBox = document.querySelector(".hero-visual");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (canvas && portrait && window.THREE) {
+  if (canvas && heroBox && window.THREE) {
     const THREE = window.THREE;
     const isMobile = window.innerWidth < 760;
     const LIDAR = 0x48d1e0;
@@ -67,7 +67,7 @@
     tilt.add(spin);
     tilt.rotation.x = 0.42;
 
-    /* ---- camera frustums on a unit ring; the rig is scaled to the portrait ---- */
+    /* camera frustums on a unit ring; the rig is scaled to the hero box */
     const K = 10;
     const frustums = [];
     const w = 0.07, h = 0.05, d = 0.1;
@@ -96,7 +96,7 @@
     ringGeo.setAttribute("position", new THREE.Float32BufferAttribute(ringPts, 3));
     tilt.add(new THREE.Line(ringGeo, new THREE.LineBasicMaterial({ color: LIDAR, transparent: true, opacity: 0.12 })));
 
-    /* ---- sparse "recovered" feature points in a loose shell around the subject ---- */
+    /* sparse "recovered" feature points in a loose shell around the subject */
     const P = [];
     const C = [];
     const cyan = new THREE.Color(LIDAR);
@@ -119,7 +119,7 @@
     );
     rig.add(cloud);
 
-    /* ---- ray from the active camera to the subject ---- */
+    /* ray from the active camera to the subject */
     const rayGeo = new THREE.BufferGeometry();
     rayGeo.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0], 3));
     rig.add(new THREE.Line(rayGeo, new THREE.LineBasicMaterial({ color: LIDAR, transparent: true, opacity: 0.45 })));
@@ -129,14 +129,14 @@
     }
 
     function layout() {
-      const r = portrait.getBoundingClientRect();
+      const r = heroBox.getBoundingClientRect();
       const k = worldPerPx();
       rig.position.set(
         (r.left + r.width / 2 - window.innerWidth / 2) * k,
         -(r.top + r.height / 2 - window.innerHeight / 2) * k,
         0
       );
-      rig.scale.setScalar(Math.max(r.width * 0.8, r.height * 0.55) * k);
+      rig.scale.setScalar(Math.max(r.width * 0.62, r.height * 0.45) * k);
     }
 
     window.addEventListener("resize", () => {

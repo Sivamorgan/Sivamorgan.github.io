@@ -68,7 +68,7 @@ img { max-width: 100%; display: block; }
   mix-blend-mode: overlay;
 }
 
-/* fixed 3D background, sits behind the whole page — fully visible through
+/* fixed 3D background, sits behind the whole page, fully visible through
    the transparent hero, and glimpsed at the edges of solid sections.
    Only present on the home page. */
 #pointCloudBg {
@@ -92,7 +92,7 @@ img { max-width: 100%; display: block; }
     var(--bg);
 }
 
-/* ---------- topbar ---------- */
+/* topbar */
 .topbar {
   position: sticky;
   top: 0;
@@ -153,7 +153,7 @@ img { max-width: 100%; display: block; }
   outline-offset: 2px;
 }
 
-/* ---------- hero ---------- */
+/* hero */
 .hero {
   position: relative;
   min-height: 86vh;
@@ -252,36 +252,19 @@ img { max-width: 100%; display: block; }
 .hero-socials a:hover { color: var(--lidar); }
 .hero-socials span { color: var(--line); }
 
-.hero-portrait {
-  margin: 0;
+.hero-visual {
   justify-self: center;
   width: 100%;
   max-width: 320px;
-  position: relative;
-}
-.hero-portrait img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
-}
-.hero-portrait::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border: 1px solid rgba(72,209,224,0.25);
-  border-radius: 14px;
-  pointer-events: none;
+  aspect-ratio: 4 / 5;
 }
 
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-portrait { max-width: 220px; order: -1; justify-self: start; }
+  .hero-visual { max-width: 200px; order: -1; justify-self: start; }
 }
 
-/* ---------- page header (non-hero pages) ---------- */
+/* page header (non-hero pages) */
 .page-header {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -291,7 +274,7 @@ img { max-width: 100%; display: block; }
 .page-header h1 { font-size: clamp(2rem, 4.4vw, 2.8rem); margin-bottom: 14px; }
 .page-header p { color: var(--text-dim); max-width: 60ch; font-size: 1rem; margin: 0; }
 
-/* ---------- sections ---------- */
+/* sections */
 .section {
   max-width: var(--maxw);
   margin: 0 auto;
