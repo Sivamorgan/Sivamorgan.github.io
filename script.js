@@ -1,12 +1,13 @@
 (function () {
   "use strict";
 
-  /* ---------- language switching ---------- */
+  /* ---------- language switching (every page) ---------- */
   const STORAGE_KEY = "siteLang";
   const supported = ["en", "de"];
 
   function detectLang() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (saved && supported.includes(saved)) return saved;
     const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
     return supported.includes(nav) ? nav : "en";
@@ -17,13 +18,15 @@
     document.documentElement.setAttribute("lang", lang);
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      if (dict[key] !== undefined) el.textContent = dict[key];
+      if (dict[key] === undefined) return;
+      if (el.hasAttribute("data-i18n-html")) el.innerHTML = dict[key];
+      else el.textContent = dict[key];
     });
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       const active = btn.dataset.lang === lang;
       btn.setAttribute("aria-pressed", String(active));
     });
-    localStorage.setItem(STORAGE_KEY, lang);
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -32,245 +35,148 @@
 
   applyLang(detectLang());
 
-  /* ---------- 3D bird's-eye-view (BEV) perception background ----------
-     A top-down radar/LiDAR console: range rings, a rotating sweep, an
-     ego marker at the centre, a scattered ground-return point cloud and
-     drifting object bounding boxes, the way a BEV occupancy/detection
-     grid looks in autonomous-driving perception stacks. */
+  /* ---------- hero background: multi-view capture around the portrait ----------
+     Home page only. Camera frustums orbit the photo, one at a time casting a ray
+     at it, amid sparse recovered feature points. The rig tracks the portrait's
+     on-screen position, since the canvas is fixed while the page scrolls. */
   const canvas = document.getElementById("pointCloudBg");
+  const portrait = document.querySelector(".hero-portrait");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (canvas && window.THREE) {
+  if (canvas && portrait && window.THREE) {
     const THREE = window.THREE;
     const isMobile = window.innerWidth < 760;
-
-    const LIDAR = 0x48d1e0; // cyan
-    const RADAR = 0xff9e4a; // amber
-    const LINE = 0x2a323c;
-    const MAX_RADIUS = 15;
+    const LIDAR = 0x48d1e0;
+    const RADAR = 0xff9e4a;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0a0c0f, 0.045);
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 10);
+    camera.lookAt(0, 0, 0);
 
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      100
-    );
-    const camBase = new THREE.Vector3(0, 13.5, 9);
-    camera.position.copy(camBase);
-    camera.lookAt(0, 0, -1.5);
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setClearColor(0x0a0c0f, 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
-    const world = new THREE.Group();
-    scene.add(world);
+    const rig = new THREE.Group();
+    const tilt = new THREE.Group();
+    const spin = new THREE.Group();
+    scene.add(rig);
+    rig.add(tilt);
+    tilt.add(spin);
+    tilt.rotation.x = 0.42;
 
-    /* range rings */
-    const RING_RADII = [3, 6, 9, 12, 15];
-    RING_RADII.forEach((r, i) => {
-      const ringGeo = new THREE.BufferGeometry();
-      const segs = 72;
-      const pts = new Float32Array((segs + 1) * 3);
-      for (let s = 0; s <= segs; s++) {
-        const a = (s / segs) * Math.PI * 2;
-        pts[s * 3] = Math.cos(a) * r;
-        pts[s * 3 + 1] = 0;
-        pts[s * 3 + 2] = Math.sin(a) * r;
-      }
-      ringGeo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
-      const ringMat = new THREE.LineBasicMaterial({
-        color: LINE,
-        transparent: true,
-        opacity: 0.5 - i * 0.07,
-      });
-      world.add(new THREE.LineLoop(ringGeo, ringMat));
-    });
-
-    /* radial spokes */
-    const SPOKES = 12;
-    const spokeGeo = new THREE.BufferGeometry();
-    const spokePts = new Float32Array(SPOKES * 2 * 3);
-    for (let s = 0; s < SPOKES; s++) {
-      const a = (s / SPOKES) * Math.PI * 2;
-      spokePts[s * 6] = 0;
-      spokePts[s * 6 + 1] = 0;
-      spokePts[s * 6 + 2] = 0;
-      spokePts[s * 6 + 3] = Math.cos(a) * MAX_RADIUS;
-      spokePts[s * 6 + 4] = 0;
-      spokePts[s * 6 + 5] = Math.sin(a) * MAX_RADIUS;
-    }
-    spokeGeo.setAttribute("position", new THREE.BufferAttribute(spokePts, 3));
-    world.add(
-      new THREE.LineSegments(
-        spokeGeo,
-        new THREE.LineBasicMaterial({ color: LINE, transparent: true, opacity: 0.25 })
-      )
-    );
-
-    /* ground-return point cloud, scattered radially, cyan near / amber far */
-    const POINT_COUNT = isMobile ? 2400 : 5200;
-    const ptGeo = new THREE.BufferGeometry();
-    const ptPos = new Float32Array(POINT_COUNT * 3);
-    const ptCol = new Float32Array(POINT_COUNT * 3);
-    const near = new THREE.Color(LIDAR);
-    const far = new THREE.Color(RADAR);
-    const tmp = new THREE.Color();
-
-    for (let i = 0; i < POINT_COUNT; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = Math.sqrt(Math.random()) * MAX_RADIUS;
-      ptPos[i * 3] = Math.cos(a) * r;
-      ptPos[i * 3 + 1] = Math.random() * 0.25;
-      ptPos[i * 3 + 2] = Math.sin(a) * r;
-
-      tmp.copy(near).lerp(far, THREE.MathUtils.clamp(r / MAX_RADIUS, 0, 1));
-      ptCol[i * 3] = tmp.r;
-      ptCol[i * 3 + 1] = tmp.g;
-      ptCol[i * 3 + 2] = tmp.b;
-    }
-    ptGeo.setAttribute("position", new THREE.BufferAttribute(ptPos, 3));
-    ptGeo.setAttribute("color", new THREE.BufferAttribute(ptCol, 3));
-    const points = new THREE.Points(
-      ptGeo,
-      new THREE.PointsMaterial({
-        size: isMobile ? 0.05 : 0.04,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.7,
-        sizeAttenuation: true,
-      })
-    );
-    world.add(points);
-
-    /* tracked-object bounding boxes, drifting slowly like live detections */
-    const BOX_COUNT = isMobile ? 7 : 12;
-    const boxes = [];
-    for (let i = 0; i < BOX_COUNT; i++) {
-      const w = 0.5 + Math.random() * 0.8;
-      const d = 0.5 + Math.random() * 1.6;
-      const h = 0.4 + Math.random() * 0.4;
-      const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d));
-      const mesh = new THREE.LineSegments(
-        edges,
-        new THREE.LineBasicMaterial({ color: RADAR, transparent: true, opacity: 0.85 })
-      );
-      const a = Math.random() * Math.PI * 2;
-      const r = 3.5 + Math.random() * (MAX_RADIUS - 4);
-      mesh.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
-      mesh.rotation.y = Math.random() * Math.PI * 2;
-      world.add(mesh);
-      boxes.push({
-        mesh,
-        angle: a,
-        radius: r,
-        speed: (Math.random() - 0.5) * 0.06,
-      });
-    }
-
-    /* ego marker at the centre */
-    const ego = new THREE.Mesh(
-      new THREE.ConeGeometry(0.35, 0.7, 3),
-      new THREE.MeshBasicMaterial({ color: LIDAR })
-    );
-    ego.rotation.x = Math.PI / 2;
-    ego.position.y = 0.35;
-    world.add(ego);
-
-    /* radar sweep: a fan of fading slices rotating around the ego */
-    const sweep = new THREE.Group();
-    const SLICES = 26;
-    const SWEEP_SPAN = (Math.PI / 180) * 55;
-    for (let i = 0; i < SLICES; i++) {
-      const a0 = -(i / SLICES) * SWEEP_SPAN;
-      const a1 = -((i + 1) / SLICES) * SWEEP_SPAN;
+    /* ---- camera frustums on a unit ring; the rig is scaled to the portrait ---- */
+    const K = 10;
+    const frustums = [];
+    const w = 0.07, h = 0.05, d = 0.1;
+    const frustumVerts = [
+      0, 0, 0, -w, -h, -d,  0, 0, 0, w, -h, -d,  0, 0, 0, w, h, -d,  0, 0, 0, -w, h, -d,
+      -w, -h, -d, w, -h, -d,  w, -h, -d, w, h, -d,  w, h, -d, -w, h, -d,  -w, h, -d, -w, -h, -d,
+    ];
+    for (let k = 0; k < K; k++) {
+      const a = (k / K) * Math.PI * 2;
       const geo = new THREE.BufferGeometry();
-      const verts = new Float32Array([
-        0, 0, 0,
-        Math.cos(a0) * MAX_RADIUS, 0, Math.sin(a0) * MAX_RADIUS,
-        Math.cos(a1) * MAX_RADIUS, 0, Math.sin(a1) * MAX_RADIUS,
-      ]);
-      geo.setAttribute("position", new THREE.BufferAttribute(verts, 3));
-      const mat = new THREE.MeshBasicMaterial({
-        color: RADAR,
-        transparent: true,
-        opacity: 0.22 * (1 - i / SLICES),
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      });
-      sweep.add(new THREE.Mesh(geo, mat));
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(frustumVerts, 3));
+      const mat = new THREE.LineBasicMaterial({ color: RADAR, transparent: true, opacity: 0.4 });
+      const f = new THREE.LineSegments(geo, mat);
+      f.position.set(Math.cos(a), Math.sin(a * 3) * 0.06, Math.sin(a));
+      f.lookAt(0, 0, 0);
+      spin.add(f);
+      frustums.push({ f, mat });
     }
-    world.add(sweep);
 
-    /* pulsing "ping" ring, echoing outward from the ego marker */
-    const pingGeo = new THREE.RingGeometry(1, 1.05, 48);
-    const pingMat = new THREE.MeshBasicMaterial({
-      color: LIDAR,
-      transparent: true,
-      opacity: 0.5,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    });
-    const ping = new THREE.Mesh(pingGeo, pingMat);
-    ping.rotation.x = -Math.PI / 2;
-    ping.position.y = 0.01;
-    world.add(ping);
+    const ringPts = [];
+    for (let s = 0; s <= 96; s++) {
+      const a = (s / 96) * Math.PI * 2;
+      ringPts.push(Math.cos(a), 0, Math.sin(a));
+    }
+    const ringGeo = new THREE.BufferGeometry();
+    ringGeo.setAttribute("position", new THREE.Float32BufferAttribute(ringPts, 3));
+    tilt.add(new THREE.Line(ringGeo, new THREE.LineBasicMaterial({ color: LIDAR, transparent: true, opacity: 0.12 })));
 
-    let targetTiltX = 0;
-    let targetTiltY = 0;
+    /* ---- sparse "recovered" feature points in a loose shell around the subject ---- */
+    const P = [];
+    const C = [];
+    const cyan = new THREE.Color(LIDAR);
+    const amber = new THREE.Color(RADAR);
+    for (let i = 0; i < (isMobile ? 260 : 520); i++) {
+      const th = Math.random() * Math.PI * 2;
+      const u = Math.random() * 2 - 1;
+      const r = 0.75 + Math.random() * 0.9;
+      const s = Math.sqrt(1 - u * u);
+      const c = Math.random() < 0.12 ? amber : cyan;
+      P.push(Math.cos(th) * s * r * 1.15, u * r * 0.9, Math.sin(th) * s * r * 0.6);
+      C.push(c.r, c.g, c.b);
+    }
+    const pointGeo = new THREE.BufferGeometry();
+    pointGeo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+    pointGeo.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
+    const cloud = new THREE.Points(
+      pointGeo,
+      new THREE.PointsMaterial({ size: 0.012, vertexColors: true, transparent: true, opacity: 0.55 })
+    );
+    rig.add(cloud);
 
-    window.addEventListener("pointermove", (e) => {
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      targetTiltY = nx * 0.5;
-      targetTiltX = ny * 0.2;
-    });
+    /* ---- ray from the active camera to the subject ---- */
+    const rayGeo = new THREE.BufferGeometry();
+    rayGeo.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0], 3));
+    rig.add(new THREE.Line(rayGeo, new THREE.LineBasicMaterial({ color: LIDAR, transparent: true, opacity: 0.45 })));
 
-    function onResize() {
+    function worldPerPx() {
+      return (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z) / window.innerHeight;
+    }
+
+    function layout() {
+      const r = portrait.getBoundingClientRect();
+      const k = worldPerPx();
+      rig.position.set(
+        (r.left + r.width / 2 - window.innerWidth / 2) * k,
+        -(r.top + r.height / 2 - window.innerHeight / 2) * k,
+        0
+      );
+      rig.scale.setScalar(Math.max(r.width * 0.8, r.height * 0.55) * k);
+    }
+
+    window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-    window.addEventListener("resize", onResize);
+    });
 
-    let tiltX = 0;
-    let tiltY = 0;
-    let sweepAngle = 0;
-    let pingT = 0;
+    const tmp = new THREE.Vector3();
+    let t = 0;
 
     function renderFrame(dt) {
-      sweepAngle += dt * 0.6;
-      sweep.rotation.y = sweepAngle;
+      t += dt;
+      layout();
+      spin.rotation.y += dt * 0.12;
+      cloud.rotation.y += dt * 0.03;
 
-      boxes.forEach((b) => {
-        b.angle += b.speed * dt;
-        b.mesh.position.x = Math.cos(b.angle) * b.radius;
-        b.mesh.position.z = Math.sin(b.angle) * b.radius;
+      const active = Math.floor(t / 1.1) % K;
+      frustums.forEach(({ mat }, i) => {
+        mat.opacity = i === active ? 0.95 : 0.32;
       });
-
-      pingT = (pingT + dt * 0.18) % 1;
-      const pingR = pingT * MAX_RADIUS;
-      ping.scale.setScalar(Math.max(pingR, 0.001));
-      pingMat.opacity = 0.5 * (1 - pingT);
-
-      tiltX += (targetTiltX - tiltX) * 0.04;
-      tiltY += (targetTiltY - tiltY) * 0.04;
-      camera.position.x = camBase.x + tiltY * 4;
-      camera.position.y = camBase.y - tiltX * 3;
-      camera.lookAt(0, 0, -1.5);
+      frustums[active].f.getWorldPosition(tmp);
+      rig.worldToLocal(tmp);
+      const p = rayGeo.attributes.position.array;
+      p[0] = tmp.x;
+      p[1] = tmp.y;
+      p[2] = tmp.z;
+      rayGeo.attributes.position.needsUpdate = true;
 
       renderer.render(scene, camera);
     }
 
     if (reduceMotion) {
       renderFrame(0);
+      window.addEventListener("scroll", () => renderFrame(0), { passive: true });
+      window.addEventListener("resize", () => renderFrame(0));
     } else {
       let last = performance.now();
       (function loop(now) {
-        const dt = Math.min((now - last) / 1000, 0.1);
+        const dt = Math.max(0, Math.min((now - last) / 1000, 0.1));
         last = now;
         renderFrame(dt);
         requestAnimationFrame(loop);

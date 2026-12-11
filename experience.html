@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience — Sivasubiramaniam Subbiah</title>
+<meta name="description" content="Work experience, education and skills of Sivasubiramaniam Subbiah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanline" aria-hidden="true"></div>
+<div class="page-backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a href="index.html" class="brand">SS<span class="brand-dot">·</span></a>
+  <nav class="topnav">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="experience.html" aria-current="page" data-i18n="nav.experience">Experience</a>
+    <a href="projects.html" data-i18n="nav.projects">Projects</a>
+  </nav>
+  <div class="lang-toggle" role="group" aria-label="Language switch">
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="page-header">
+    <span class="tag mono" data-i18n="expPage.tag">EXPERIENCE</span>
+    <h1 data-i18n="expPage.heading">Work, education &amp; skills</h1>
+    <p data-i18n="expPage.intro">From ADAS engineering at Visteon to multimodal aerial perception research — the roles, degrees and tools along the way.</p>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="exp.tag">01 / EXPERIENCE</span>
+      <h2 data-i18n="exp.heading">Experience</h2>
+    </div>
+
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <h3 data-i18n="exp.job1.role">Master's Thesis Researcher</h3>
+          <p class="job-org" data-i18n="exp.job1.org">FAU Erlangen-Nürnberg with Fraunhofer IVI — Erlangen, Germany</p>
+        </div>
+        <span class="job-date mono" data-i18n="exp.job1.date">Apr 2026 – present</span>
+      </div>
+      <p class="job-summary" data-i18n="exp.job1.summary">Thesis topic: multimodal aerial perception with 3D semantic label propagation.</p>
+      <ul class="job-list">
+        <li data-i18n="exp.job1.b1" data-i18n-html>Developed the dataset-generation pipeline for <a href="https://markus-42.github.io/multifly/" target="_blank" rel="noopener">MultiFly</a>, aligning RGB, thermal, LiDAR and radar recordings from a drone in one shared 3D frame.</li>
+        <li data-i18n="exp.job1.b2">Developed a label propagation pipeline that transfers existing manual labels from about 100 images (under 1% of the data) to all four sensors, covering 17k+ samples with about 90% agreement with held-out annotations.</li>
+        <li data-i18n="exp.job1.b3">Analysed and cleaned the radar data, and studied temporal scan accumulation to improve radar-only semantic segmentation.</li>
+        <li data-i18n="exp.job1.b4">Explored RGB–thermal–radar fusion and how it behaves in simulated fog.</li>
+      </ul>
+      <p class="job-skills"><span class="job-skills-label mono" data-i18n="exp.skillsLabel">Skills</span><span data-i18n="exp.job1.skills">Python · PyTorch · Pointcept · ROS 2 · Kubernetes · Agisoft Metashape · Open3D · CloudCompare</span></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <h3 data-i18n="exp.job2.role">Working Student</h3>
+          <p class="job-org" data-i18n="exp.job2.org">Fraunhofer IVI — Ingolstadt, Germany</p>
+        </div>
+        <span class="job-date mono" data-i18n="exp.job2.date">Jan 2026 – Mar 2026</span>
+      </div>
+      <p class="job-summary" data-i18n="exp.job2.summary">3D reconstruction from aerial imagery and LiDAR.</p>
+      <ul class="job-list">
+        <li data-i18n="exp.job2.b1">Reconstructed 3D scenes from aerial images and compared the quality of the resulting models.</li>
+        <li data-i18n="exp.job2.b2">Compared LiDAR mapping approaches, including LiDAR-inertial SLAM and ICP-based odometry with pose-graph optimisation.</li>
+      </ul>
+      <p class="job-skills"><span class="job-skills-label mono" data-i18n="exp.skillsLabel">Skills</span><span data-i18n="exp.job2.skills">Python · ROS 2 · Agisoft Metashape · CloudCompare</span></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <h3 data-i18n="exp.job3.role">Computer Vision Research Intern</h3>
+          <p class="job-org" data-i18n="exp.job3.org">Fraunhofer IVI — Ingolstadt, Germany</p>
+        </div>
+        <span class="job-date mono" data-i18n="exp.job3.date">Jul 2025 – Dec 2025</span>
+      </div>
+      <p class="job-summary" data-i18n="exp.job3.summary">Camera vs. LiDAR for 3D panoptic scene completion on the SemanticKITTI dataset.</p>
+      <ul class="job-list">
+        <li data-i18n="exp.job3.b1" data-i18n-html>Generated dense depth maps for the whole dataset with the <a href="https://github.com/YufeiWang777/DFU" target="_blank" rel="noopener">DFU</a> depth completion model.</li>
+        <li data-i18n="exp.job3.b2" data-i18n-html>Used these depth maps as an additional input to <a href="https://markus-42.github.io/publications/2025/ipformer/" target="_blank" rel="noopener">IPFormer</a>, a camera-based scene completion model, improving its results by about 10%.</li>
+        <li data-i18n="exp.job3.b3" data-i18n-html>Reproduced the LiDAR-based <a href="https://astra-vision.github.io/PaSCo/" target="_blank" rel="noopener">PaSCo</a> model and tested it zero-shot on the KITTI-360 dataset.</li>
+        <li data-i18n="exp.job3.b4">Compared camera and LiDAR models on the same field of view.</li>
+        <li data-i18n="exp.job3.b5">Carried out a short literature study and first experiments on JEPA-style world models.</li>
+      </ul>
+      <p class="job-skills"><span class="job-skills-label mono" data-i18n="exp.skillsLabel">Skills</span><span data-i18n="exp.job3.skills">Python · PyTorch · CUDA · Docker · Kubernetes</span></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <h3 data-i18n="exp.job4.role">ADAS Engineer (Functions)</h3>
+          <p class="job-org" data-i18n="exp.job4.org">Visteon Corporation — Chennai, India</p>
+        </div>
+        <span class="job-date mono" data-i18n="exp.job4.date">Jul 2022 – Sep 2023</span>
+      </div>
+      <p class="job-summary" data-i18n="exp.job4.summary">Path planning and code quality for parking functions.</p>
+      <ul class="job-list">
+        <li data-i18n="exp.job4.b1">Worked on a parking path planner (hybrid A* with potential fields), tested in simulation with ROS 2.</li>
+        <li data-i18n="exp.job4.b2">Helped bring the code in line with automotive coding standards such as MISRA, fixing 500+ static-analysis findings.</li>
+      </ul>
+      <p class="job-skills"><span class="job-skills-label mono" data-i18n="exp.skillsLabel">Skills</span><span data-i18n="exp.job4.skills">ROS 2 · Gazebo · CARLA · Python · C · Linux · Static analysis (MISRA, Coverity)</span></p>
+    </article>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="edu.tag">02 / EDUCATION</span>
+      <h2 data-i18n="edu.heading">Education</h2>
+    </div>
+    <div class="edu-grid">
+      <article class="edu-card">
+        <div class="job-head">
+          <div>
+            <h3 data-i18n="edu.e1.deg">M.Sc. Autonomy Technology</h3>
+            <p class="job-org" data-i18n="edu.e1.school">Friedrich-Alexander-Universität Erlangen–Nürnberg</p>
+          </div>
+          <span class="job-date mono" data-i18n="edu.e1.date">Apr 2024 – present</span>
+        </div>
+        <p class="edu-detail mono" data-i18n="edu.e1.gpa">GPA: 1.7</p>
+        <p class="edu-detail" data-i18n="edu.e1.thesis">Thesis with Fraunhofer IVI: multimodal aerial dataset generation and radar semantic segmentation.</p>
+        <p class="edu-detail" data-i18n="edu.e1.courses">Coursework: Computer Vision, Machine Learning, Deep Learning, Radar Processing, Robotics, Reinforcement Learning, VSLAM Seminar.</p>
+      </article>
+      <article class="edu-card">
+        <div class="job-head">
+          <div>
+            <h3 data-i18n="edu.e2.deg">B.E. Electronics &amp; Communication Engineering</h3>
+            <p class="job-org" data-i18n="edu.e2.school">College of Engineering, Guindy</p>
+          </div>
+          <span class="job-date mono" data-i18n="edu.e2.date">Aug 2018 – Jun 2022</span>
+        </div>
+        <p class="edu-detail mono" data-i18n="edu.e2.gpa">GPA: 2.3</p>
+        <p class="edu-detail" data-i18n="edu.e2.courses">Coursework: Image Processing, Signal Processing.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-head">
+      <span class="tag mono" data-i18n="skills.tag">03 / SKILLS</span>
+      <h2 data-i18n="skills.heading">Skills &amp; tools</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4 data-i18n="skills.col1">3D &amp; geometry</h4>
+        <p data-i18n="skills.col1v">Photogrammetry (SfM/MVS) · point-cloud processing · multi-view geometry · georeferencing · sensor-frame alignment · RGB/thermal/LiDAR/radar data</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col2">Machine learning</h4>
+        <p data-i18n="skills.col2v">Semantic, instance &amp; panoptic segmentation · detection · multimodal fusion · model training, evaluation &amp; quantisation</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col3">Programming</h4>
+        <p data-i18n="skills.col3v">Python · C/C++ (basics) · Git · GitHub · Linux · ROS2</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col4">Containers &amp; infrastructure</h4>
+        <p data-i18n="skills.col4v">Docker · Kubernetes</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col5">Libraries</h4>
+        <p data-i18n="skills.col5v">PyTorch · PyTorch Lightning · scikit-learn · OpenCV · Open3D · NumPy · Pandas · Matplotlib · timm · OpenMMLab</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col6">Tools</h4>
+        <p data-i18n="skills.col6v">Agisoft Metashape · CloudCompare · Gazebo · CARLA</p>
+      </div>
+      <div class="skill-col">
+        <h4 data-i18n="skills.col7">Spoken languages</h4>
+        <p data-i18n="skills.col7v">English (advanced) · German (intermediate) · Tamil (native)</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact-footer">
+  <div class="footer-contact" id="contact">
+    <span class="tag mono" data-i18n="contact.tag">CONTACT</span>
+    <h2 data-i18n="contact.heading">Let's talk</h2>
+    <p class="contact-sub" data-i18n="contact.sub">Open to research collaborations, perception engineering roles, and interesting problems in 3D vision.</p>
+    <div class="contact-links">
+      <a class="contact-icon" href="mailto:siva14082001@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span data-i18n="contact.gmail">Gmail</span></a>
+      <a class="contact-icon" href="https://github.com/Sivamorgan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a>
+      <a class="contact-icon" href="https://www.linkedin.com/in/sivasubiramaniam-subbiah-61a997217/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M11 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7" cy="7" r=".7"/></svg><span>LinkedIn</span></a>
+      <a class="contact-icon" href="https://huggingface.co/Sivamorgan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/><path d="M8 14.5c1 1 2.5 1.5 4 1.5s3-.5 4-1.5"/></svg><span data-i18n="contact.hf">Hugging Face</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="translations.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
